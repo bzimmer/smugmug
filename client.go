@@ -87,9 +87,10 @@ func (c *Client) do(req *http.Request, v any) error {
 // decodeError decodes an HTTP error response into a Fault.
 func (c *Client) decodeError(res *http.Response) error {
 	f := &Fault{}
-	// json.Decoder.Decode returns io.EOF when the response body is empty (e.g. some 4xx responses).
-	if err := json.NewDecoder(res.Body).Decode(f); err != nil && !errors.Is(err, io.EOF) {
-		return err
+	// A body that is not a Fault as JSON (empty, plain text or HTML error
+	// pages) falls through to the status-based Fault below.
+	if err := json.NewDecoder(res.Body).Decode(f); err != nil {
+		f = &Fault{}
 	}
 	if f.Code == 0 {
 		f.Code = res.StatusCode

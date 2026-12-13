@@ -95,7 +95,24 @@ func TestDecodeError(t *testing.T) {
 	client, err := smugmug.NewClient(smugmug.WithBaseURL(svr.URL))
 	a.NoError(err)
 	_, err = client.User.AuthUser(context.TODO())
-	a.Error(err)
+	a.ErrorContains(err, http.StatusText(http.StatusForbidden))
+
+	// A plain-text body starting with the status code (a bare 404 page)
+	// must yield the status-based Fault, not a JSON decode error.
+	svr404 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/plain")
+		w.WriteHeader(http.StatusNotFound)
+		_, _ = w.Write([]byte("404 page not found\n"))
+	}))
+	defer svr404.Close()
+
+	client, err = smugmug.NewClient(smugmug.WithBaseURL(svr404.URL))
+	a.NoError(err)
+	_, err = client.User.AuthUser(context.TODO())
+	a.ErrorContains(err, http.StatusText(http.StatusNotFound))
+	var fault *smugmug.Fault
+	a.ErrorAs(err, &fault)
+	a.Equal(http.StatusNotFound, fault.Code)
 }
 
 type errorTransport struct{}
