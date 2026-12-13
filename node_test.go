@@ -299,8 +299,9 @@ func TestNodes(t *testing.T) {
 			name: "node creation",
 			f: func(mg *smugmug.Client) {
 				nodelet := &smugmug.Nodelet{
-					Name:    "foobar",
-					URLName: "Foobar",
+					Name:        "foobar",
+					URLName:     "Foobar",
+					Description: "a foobar album",
 				}
 				node, err := mg.Node.Create(context.TODO(), "g8CLb2", nodelet)
 				a.NoError(err)

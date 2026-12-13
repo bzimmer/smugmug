@@ -361,10 +361,11 @@ type NodeURIs struct {
 }
 
 type Nodelet struct {
-	Type    string `json:"Type"`
-	Name    string `json:"Name"`
-	URLName string `json:"UrlName"`
-	Privacy string `json:"Privacy"`
+	Type        string `json:"Type"`
+	Name        string `json:"Name"`
+	URLName     string `json:"UrlName"`
+	Privacy     string `json:"Privacy"`
+	Description string `json:"Description,omitempty"`
 }
 
 type Node struct {
