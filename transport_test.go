@@ -6,8 +6,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/bzimmer/smugmug"
 	"github.com/stretchr/testify/assert"
+
+	"github.com/bzimmer/smugmug"
 )
 
 const quote = "The mountains are calling & I must go"
