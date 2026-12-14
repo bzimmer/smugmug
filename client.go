@@ -5,8 +5,6 @@ import (
 	"errors"
 	"io"
 	"net/http"
-
-	"github.com/bzimmer/httpwares"
 )
 
 type service struct {
@@ -36,7 +34,7 @@ func WithHTTPTracing(debug bool) Option {
 		if !debug {
 			return nil
 		}
-		c.client.Transport = &httpwares.VerboseTransport{
+		c.client.Transport = &VerboseTransport{
 			Transport: c.client.Transport,
 		}
 		return nil
